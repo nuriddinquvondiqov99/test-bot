@@ -1,177 +1,93 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Kim yaqin? | Do'stlik testi</title>
-    <script src="https://telegram.org"></script>
-    <style>
-        :root {
-            --bg: #0f0c1d;
-            --card: #1a1530;
-            --border: #2e264f;
-            --text: #ffffff;
-            --muted: #9b93b8;
-            --grad: linear-gradient(90deg, #0284c7, #38bdf8, #818cf8);
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-        body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 20px; }
-        .screen { display: none; width: 100%; max-width: 420px; flex-direction: column; align-items: center; text-align: center; }
-        .screen.active { display: flex; }
-        
-        .avatar { width: 84px; height: 84px; border-radius: 50%; background: var(--grad); display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: bold; margin: 20px 0; box-shadow: 0 0 25px rgba(56, 189, 248, 0.4); }
-        h1 { font-size: 24px; margin-bottom: 10px; line-height: 1.3; }
-        p.sub { color: var(--muted); font-size: 14px; margin-bottom: 24px; line-height: 1.5; }
-        
-        .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 18px; width: 100%; margin-bottom: 16px; }
-        .channel-row { display: flex; align-items: center; justify-content: space-between; text-decoration: none; color: var(--text); padding: 6px 0; }
-        .ch-left { display: flex; align-items: center; gap: 14px; text-align: left; }
-        .ch-icon { width: 46px; height: 46px; border-radius: 12px; background: var(--grad); display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 20px; }
-        .ch-title { font-weight: 600; font-size: 16px; }
-        .ch-sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
-
-        .btn { width: 100%; padding: 15px; border-radius: 14px; border: none; font-size: 16px; font-weight: 600; cursor: pointer; color: white; margin-bottom: 12px; }
-        .btn:active { transform: scale(0.98); }
-        .btn-primary { background: var(--grad); box-shadow: 0 4px 15px rgba(2, 132, 199, 0.35); }
-        .btn-secondary { background: var(--card); border: 1px solid var(--border); }
-
-        .progress-wrap { width: 100%; display: flex; gap: 6px; margin: 16px 0 24px; }
-        .bar { flex: 1; height: 5px; border-radius: 4px; background: var(--border); }
-        .bar.current { background: #38bdf8; }
-        .bar.correct { background: #10b981; }
-        .bar.wrong { background: #ef4444; }
-
-        .q-header { display: flex; justify-content: space-between; width: 100%; font-size: 14px; color: var(--muted); }
-        .score-badge { background: var(--card); border: 1px solid var(--border); padding: 4px 12px; border-radius: 20px; color: var(--text); font-weight: 600; }
-        .q-label { color: #38bdf8; font-size: 12px; font-weight: 700; text-transform: uppercase; text-align: left; margin-bottom: 8px; }
-        .q-text { font-size: 20px; font-weight: 700; text-align: left; margin-bottom: 20px; line-height: 1.35; }
-
-        .option { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px; background: #221c3d; border: 1.5px solid var(--border); border-radius: 14px; color: var(--text); font-size: 15px; font-weight: 500; text-align: left; margin-bottom: 10px; cursor: pointer; }
-        .opt-letter { width: 28px; height: 28px; border-radius: 8px; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
-        .option.correct { border-color: #10b981; background: rgba(16, 185, 129, 0.15); }
-        .option.correct .opt-letter { background: #10b981; color: #fff; }
-        .option.wrong { border-color: #ef4444; background: rgba(239, 68, 68, 0.15); }
-        .option.wrong .opt-letter { background: #ef4444; color: #fff; }
-
-        .circle-score { width: 150px; height: 150px; border-radius: 50%; border: 8px solid #38bdf8; display: flex; align-items: center; justify-content: center; margin: 20px 0; font-size: 42px; font-weight: 800; }
-        .circle-score span { font-size: 18px; color: var(--muted); margin-left: 2px; }
-        .toast { position: fixed; bottom: 30px; background: #fff; color: #000; padding: 12px 20px; border-radius: 14px; font-size: 14px; font-weight: 600; display: none; z-index: 99; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Kim yaqin?</title>
+<script src="https://telegram.org"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:#0f0c1d;color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:20px;text-align:center}
+.scr{display:none;width:100%;max-width:400px;flex-direction:column;align-items:center}
+.scr.on{display:flex}
+.av{width:80px;height:80px;border-radius:50%;background:linear-gradient(90deg,#0284c7,#38bdf8);display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:700;margin:20px 0}
+h1{font-size:22px;margin-bottom:10px}
+p{color:#9b93b8;font-size:14px;margin-bottom:20px;line-height:1.4}
+.box{background:#1a1530;border:1px solid #2e264f;border-radius:16px;padding:16px;width:100%;margin-bottom:16px}
+.ch{display:flex;align-items:center;justify-content:space-between;text-decoration:none;color:#fff}
+.ico{width:44px;height:44px;border-radius:12px;background:linear-gradient(90deg,#0284c7,#38bdf8);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;margin-right:12px}
+.btn{width:100%;padding:14px;border-radius:14px;border:none;font-size:16px;font-weight:600;color:#fff;background:linear-gradient(90deg,#0284c7,#38bdf8);margin-bottom:10px;cursor:pointer}
+.btn2{background:#1a1530;border:1px solid #2e264f}
+.bars{display:flex;gap:5px;width:100%;margin:15px 0 20px}
+.b{flex:1;height:5px;border-radius:3px;background:#2e264f}
+.b.c{background:#38bdf8}.b.y{background:#10b981}.b.n{background:#ef4444}
+.opt{display:flex;align-items:center;gap:12px;width:100%;padding:13px;background:#221c3d;border:1px solid #2e264f;border-radius:12px;color:#fff;font-size:15px;text-align:left;margin-bottom:10px;cursor:pointer}
+.opt.y{border-color:#10b981;background:rgba(16,185,129,.2)}
+.opt.n{border-color:#ef4444;background:rgba(239,68,68,.2)}
+.cir{width:140px;height:140px;border-radius:50%;border:7px solid #38bdf8;display:flex;align-items:center;justify-content:center;margin:20px 0;font-size:38px;font-weight:700}
+#tst{position:fixed;bottom:25px;background:#fff;color:#000;padding:10px 18px;border-radius:12px;font-size:14px;font-weight:600;display:none}
+</style>
 </head>
 <body>
+<div id="tst">Hali kanalga obuna bo'lmadingiz!</div>
 
-    <div id="toast" class="toast">Avval kanalga obuna bo'ling!</div>
+<div id="s-sub" class="scr">
+<h1 style="margin-top:25px">Bir qadam qoldi!</h1>
+<p>Test tuzish uchun quyidagi kanalga obuna bo'ling. Bu bepul va bir soniya vaqt oladi.</p>
+<div class="box">
+<a href="https://t.me" target="_blank" class="ch" onclick="sub=true">
+<div style="display:flex;align-items:center;text-align:left"><div class="ico">T</div><div><b>Taskin ☘</b><br><small style="color:#9b93b8">Obuna bo'lish →</small></div></div>
+<span>›</span>
+</a>
+</div>
+<button class="btn btn2" onclick="chk()">Obuna bo'ldim</button>
+<p style="font-size:12px">Do'stlaringiz testingizni obunasiz ham yecha oladi.</p>
+</div>
 
-    <div id="screen-sub" class="screen">
-        <h1 style="margin-top: 30px;">Bir qadam qoldi!</h1>
-        <p class="sub">Test tuzish uchun quyidagi kanalga obuna bo'ling. Bu bepul va bir soniya vaqt oladi.</p>
-        <div class="card">
-            <a href="https://t.me" target="_blank" class="channel-row" onclick="clickedSub = true">
-                <div class="ch-left">
-                    <div class="ch-icon">T</div>
-                    <div>
-                        <div class="ch-title">Taskin ☘</div>
-                        <div class="ch-sub">Obuna bo'lish →</div>
-                    </div>
-                </div>
-                <span style="color: var(--muted); font-size: 18px;">›</span>
-            </a>
-        </div>
-        <button class="btn btn-secondary" onclick="verifySub()">Obuna bo'ldim</button>
-        <p class="sub" style="font-size: 12px; margin-top: 8px;">Do'stlaringiz testingizni obunasiz ham yecha oladi.</p>
-    </div>
+<div id="s-in" class="scr">
+<div class="av" id="av">?</div>
+<h1 id="it">Do'stingizni qanchalik bilasiz?</h1>
+<p>7 ta savolga javob bering va natijangizni bilib oling!</p>
+<button class="btn" onclick="go()">Davom etish (1/7)</button>
+</div>
 
-    <div id="screen-intro" class="screen">
-        <div class="avatar" id="creator-avatar">?</div>
-        <h1 id="intro-title">Do'stingizni qanchalik bilasiz?</h1>
-        <p class="sub">7 ta savolga javob bering va uni qanchalik yaxshi bilishingizni sinab ko'ring!</p>
-        <button class="btn btn-primary" onclick="startQuiz()">Davom etish (1/7)</button>
-    </div>
+<div id="s-qz" class="scr">
+<div style="display:flex;justify-content:space-between;width:100%;font-size:14px;color:#9b93b8"><span id="qc">Savol 1/7</span><span id="sc">Ball: 0</span></div>
+<div class="bars" id="brs"></div>
+<div class="box" style="text-align:left">
+<div style="color:#38bdf8;font-size:12px;font-weight:700;margin-bottom:6px" id="qa">SAVOL</div>
+<div style="font-size:18px;font-weight:700;margin-bottom:16px" id="qt"></div>
+<div id="ops"></div>
+</div>
+</div>
 
-    <div id="screen-quiz" class="screen">
-        <div class="q-header">
-            <span id="q-counter">Savol 1 / 7</span>
-            <span class="score-badge" id="score-box">Ball: 0</span>
-        </div>
-        <div class="progress-wrap" id="progress-bars"></div>
-        <div class="card">
-            <div class="q-label" id="q-author">SAVOL</div>
-            <div class="q-text" id="q-title">Savol matni</div>
-            <div id="options-list"></div>
-        </div>
-    </div>
+<div id="s-rs" class="scr">
+<div class="cir" id="fs">0/7</div>
+<h1 id="rv">Ajoyib natija!</h1>
+<p>Endi o'zingiz ham test tuzib, do'stlaringizni sinab ko'ring.</p>
+<button class="btn" onclick="sh('s-sub');md='c'">O'z testimni tuzish</button>
+</div>
 
-    <div id="screen-result" class="screen">
-        <p class="sub" style="margin-bottom: 0; margin-top: 10px;" id="res-subtitle">Test yakunlandi!</p>
-        <div class="circle-score" id="final-score">0<span>/7</span></div>
-        <h1 id="res-verdict">Ajoyib natija!</h1>
-        <p class="sub" id="res-desc">Endi o'zingiz ham test tuzib, do'stlaringizni sinab ko'ring.</p>
-        <button class="btn btn-primary" onclick="goCreate()">O'z testimni tuzish</button>
-        <button class="btn btn-secondary" onclick="shareResult()">Natijani ulashish</button>
-    </div>
-
-    <script>
-        const tg = window.Telegram.WebApp;
-        tg.expand();
-
-        const questions = [
-            { q: "Hozir kayfiyatim qanaqa deb o'ylaysiz?", opts: ["A'lo, tog'ni talqon qiladigan", "Tinch, choy ichib o'tiradigan", "Biroz charchagan, uyqu kerak", "Hech kim bilmaydi (sirli)"] },
-            { q: "Menga eng yoqadigan taom qaysi?", opts: ["Osh (Palov)", "Shashlik yoki kabob", "Pitsa / Fast-fud", "Shirinliklar"] },
-            { q: "Bo'sh vaqtimda ko'proq nima qilaman?", opts: ["Telegramda o'tiraman", "Uxlayman", "Do'stlar bilan aylanaman", "Kino yoki video ko'raman"] },
-            { q: "Agar hozir 1000 dollar yutib olsam, birinchi nima qilaman?", opts: ["Telefonimni yangilayman", "Sayohatga ketaman", "Yaqinlarimga sovg'a olaman", "Yig'ib qo'yaman (tejayman)"] },
-            { q: "Qaysi fasl menga ko'proq yoqadi?", opts: ["Bahor (iliq va chiroyli)", "Yoz (ta'til va mevalar)", "Kuz (yomg'ir va salqinlik)", "Qish (qor va tinchlik)"] },
-            { q: "Mening eng asosiy xarakterim qanaqa?", opts: ["Juda hazilkash va quvnoq", "Jiddiy va og'ir-bosiq", "Tez jahli chiqadigan, lekin ko'ngli bo'sh", "Kamgap, lekin ishonchli"] },
-            { q: "Meni nima bilan eng oson xursand qilish mumkin?", opts: ["Mazali ovqat bilan", "Kutilmagan sovg'a bilan", "Shirin so'z va e'tibor bilan", "Tinch qo'yish bilan"] }
-        ];
-
-        const urlParams = new URLSearchParams(window.location.search);
-        const testData = urlParams.get('data');
-        let mode = testData ? 'solve' : 'create';
-        let creatorName = "Do'stingiz";
-        let correctAnswers = [];
-        let userAnswers = [];
-        let currentQ = 0;
-        let score = 0;
-        let clickedSub = false;
-
-        const user = tg.initDataUnsafe?.user || { id: 0, first_name: "Do'stingiz" };
-
-        function showScreen(id) {
-            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-            document.getElementById(id).classList.add('active');
-        }
-
-        function showToast(msg) {
-            const t = document.getElementById('toast');
-            t.innerText = msg;
-            t.style.display = 'block';
-            setTimeout(() => t.style.display = 'none', 2500);
-        }
-
-        if (mode === 'solve') {
-            const parts = testData.split('_');
-            creatorName = decodeURIComponent(parts[0]);
-            correctAnswers = parts[1].split('').map(Number);
-            document.getElementById('creator-avatar').innerText = creatorName[0].toUpperCase();
-            document.getElementById('intro-title').innerText = `${creatorName}ni qanchalik bilasiz?`;
-            showScreen('screen-intro');
-        } else {
-            showScreen('screen-sub');
-        }
-
-        function verifySub() {subtitle').innerText = ${creatorName}ni qanchalik bilasiz?;
-document.getElementById('final-score').innerHTML = ${score}<span>/7</span>;
-document.getElementById('res-verdict').innerText = score >= 5 ? "Zo'r natija! Haqiqiy do'st ekansiz!" : "Yomon emas, lekin hali tanishish kerak";
-showScreen('screen-result');
-}
-}
-function goCreate() {
-mode = 'create';
-showScreen('screen-sub');
-}
-function shareResult() {
-tg.switchInlineQuery(result_${creatorName}_${score}, ['users', 'groups']);
-}
-
-
-        
+<script>
+const tg=window.Telegram.WebApp;tg.expand();
+const qs=[
+{q:"Hozir kayfiyatim qanaqa deb o'ylaysiz?",o:["A'lo, tog'ni talqon qiladigan","Tinch, choy ichib o'tiradigan","Biroz charchagan, uyqu kerak","Hech kim bilmaydi (sirli)"]},
+{q:"Menga eng yoqadigan taom qaysi?",o:["Osh (Palov)","Shashlik yoki kabob","Pitsa / Fast-fud","Shirinliklar"]},
+{q:"Bo'sh vaqtimda ko'proq nima qilaman?",o:["Telegramda o'tiraman","Uxlayman","Do'stlar bilan aylanaman","Kino yoki video ko'raman"]},
+{q:"Agar hozir 1000 dollar yutib olsam, nima qilaman?",o:["Telefonimni yangilayman","Sayohatga ketaman","Yaqinlarimga sovg'a olaman","Yig'ib qo'yaman (tejayman)"]},
+{q:"Qaysi fasl menga ko'proq yoqadi?",o:["Bahor","Yoz","Kuz","Qish"]},
+{q:"Mening eng asosiy xarakterim qanaqa?",o:["Juda hazilkash va quvnoq","Jiddiy va og'ir-bosiq","Tez jahli chiqadigan, ko'ngli bo'sh","Kamgap, lekin ishonchli"]},
+{q:"Meni nima bilan eng oson xursand qilish mumkin?",o:["Mazali ovqat bilan","Kutilmagan sovg'a bilan","Shirin so'z va e'tibor bilan","Tinch qo'yish bilan"]}
+];
+const p=new URLSearchParams(location.search).get('data');
+let md=p?'s':'c',cn="Do'stingiz",ca=[],ua=[],cq=0,sc=0,sub=false;
+const u=tg.initDataUnsafe?.user||{first_name:"Do'stingiz"};
+function sh(i){document.querySelectorAll('.scr').forEach(e=>e.classList.remove('on'));document.getElementById(i).classList.add('on')}
+if(md==='s'){const x=p.split('_');cn=decodeURIComponent(x[0]);ca=x[1].split('').map(Number);document.getElementById('av').innerText=cn[0].toUpperCase();document.getElementById('it').innerText=cn+"ni qanchalik bilasiz?";sh('s-in')}else{sh('s-sub')}
+function chk(){if(sub)go();else{const t=document.getElementById('tst');t.style.display='block';setTimeout(()=>t.style.display='none',2000)}}
+function go(){cq=0;sc=0;ua=[];document.getElementById('brs').innerHTML=qs.map((_,i)=>`<div class="b ${i===0?'c':''}" id="b${i}"></div>`).join('');sh('s-qz');rn()}
+function rn(){const q=qs[cq];document.getElementById('qc').innerText=`Savol ${cq+1}/7`;document.getElementById('sc').innerText=md==='s'?`Ball: ${sc}`:'Test tuzish';document.getElementById('qa').innerText=md==='s'?cn.toUpperCase()+" SO'RAYDI":"O'ZINGIZ HAQINGIZDA BELGILANG";document.getElementById('qt').innerText=q.q;document.getElementById('ops').innerHTML=q.o.map((v,i)=>`<button class="opt" id="o${i}" onclick="sl(${i})"><b>${['A','B','C','D'][i]}.</b> ${v}</button>`).join('')}
+function sl(i){document.querySelectorAll('.opt').forEach(b=>b.style.pointerEvents='none');const b=document.getElementById('b'+cq);if(md==='s'){if(i===ca[cq]){sc++;document.getElementById('o'+i).classList.add('y');b.className='b y'}else{document.getElementById('o'+i).classList.add('n');document.getElementById('o'+ca[cq]).classList.add('y');b.className='b n'}}else{ua.push(i);document.getElementById('o'+i).classList.add('y');b.className='b y'}setTimeout(()=>{cq++;if(cq<7){document.getElementById('b'+cq).classList.add('c');rn()}else{if(md==='c')tg.switchInlineQuery(`share_${encodeURIComponent(u.first_name)}_${ua.join('')}`,['users','groups']);else{document.getElementById('fs').innerText=sc+'/7';document.getElementById('rv').innerText=sc>=5?"Zo'r! Haqiqiy do'st ekansiz!":"Yomon emas, hali tanishish kerak";sh('s-rs')}}},450)}
+</script>
+</body>
+</html>
